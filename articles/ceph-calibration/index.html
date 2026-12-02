@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калибровка ТРГ: как перевести пиксели в миллиметры и учесть увеличение снимка — CephFix</title>
+<meta name="description" content="Откуда берётся увеличение боковой ТРГ, как задать масштаб по линейке или DICOM и почему линейные нормы сравнивают с учётом увеличения.">
+<link rel="canonical" href="https://cephfix.com/articles/ceph-calibration/">
+<link rel="alternate" hreflang="ru" href="https://cephfix.com/articles/ceph-calibration/">
+<link rel="alternate" hreflang="en" href="https://cephfix.com/en/articles/ceph-calibration/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CephFix">
+<meta property="og:title" content="Калибровка ТРГ: как перевести пиксели в миллиметры и учесть увеличение снимка">
+<meta property="og:description" content="Откуда берётся увеличение боковой ТРГ, как задать масштаб по линейке или DICOM и почему линейные нормы сравнивают с учётом увеличения.">
+<meta property="og:url" content="https://cephfix.com/articles/ceph-calibration/">
+<meta property="og:image" content="https://cephfix.com/articles/ceph-calibration/card.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1d3a40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/articles/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Калибровка ТРГ: как перевести пиксели в миллиметры и учесть увеличение снимка", "description": "Откуда берётся увеличение боковой ТРГ, как задать масштаб по линейке или DICOM и почему линейные нормы сравнивают с учётом увеличения.", "inLanguage": "ru", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "mainEntityOfPage": "https://cephfix.com/articles/ceph-calibration/", "image": "https://cephfix.com/articles/ceph-calibration/card.jpg", "author": {"@type": "Organization", "name": "CephFix", "url": "https://cephfix.com/"}, "publisher": {"@type": "Organization", "name": "CephFix", "url": "https://cephfix.com/", "logo": {"@type": "ImageObject", "url": "https://cephfix.com/favicon-192.png"}}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <a class="brand" href="/"><img src="/favicon-96.png" alt="">CephFix</a>
+  <nav class="nav">
+    <a href="/articles/">Статьи</a>
+    <div class="lang" role="group" aria-label="Язык / Language"><a href="/articles/ceph-calibration/" aria-current="true" data-lang="ru">RU</a><a href="/en/articles/ceph-calibration/" hreflang="en" data-lang="en">EN</a></div>
+    <a class="btn btn-p" href="/">О программе</a>
+  </nav>
+</div></header>
+<main class="wrap art">
+  <nav class="crumbs"><a href="/">CephFix</a> / <a href="/articles/">Статьи</a></nav>
+  <article>
+    <h1>Калибровка ТРГ: как перевести пиксели в миллиметры и учесть увеличение снимка</h1>
+    <p class="meta"><time datetime="2026-12-02">2 декабря 2026</time> · 7 мин чтения</p>
+<p>Углы на боковой ТРГ не зависят от масштаба: если весь снимок равномерно увеличить, угол SNA останется тем же. Миллиметры — другое дело. Длина основания черепа, длина челюстей по McNamara, Wits, нижняя высота лица и другие линейные параметры имеют смысл, только если программа знает, сколько миллиметров приходится на один пиксель, и если понятно, к какой плоскости относится этот масштаб. Эта статья — о том, откуда берётся увеличение на боковой ТРГ, как правильно задать масштаб и почему линейные нормы нельзя сравнивать «вслепую».</p>
+
+<h2>Почему изображение на ТРГ больше черепа</h2>
+<p>Рентгеновские лучи расходятся из почти точечного источника, поэтому тень объекта на приёмнике всегда больше самого объекта. Для структуры, лежащей в срединно-сагиттальной плоскости, коэффициент увеличения равен отношению расстояний:</p>
+<p><strong>M = (расстояние «источник — приёмник») / (расстояние «источник — срединно-сагиттальная плоскость»)</strong></p>
+<p>Для боковой ТРГ рекомендуют расстояние 152,4 см (5 футов) от источника до сагиттальной плоскости; расстояние от срединно-сагиттальной плоскости до плёнки часто берут около 15 см, хотя в идеале кассету ставят как можно ближе к голове (Rino Neto и соавт., 2013). Подставив эти числа, получаем M = 167,4 / 152,4 ≈ 1,098, то есть увеличение около 10%. В обзоре Izzetti и соавт. (2026) 1,524 м названо расстоянием между трубкой и приёмником, а 15 см — расстоянием от пациента до приёмника; формулировки в источниках различаются, поэтому точное увеличение конкретного аппарата лучше не выводить из «стандартных» цифр, а измерять.</p>
+<p>Реальные значения заметно отличаются между аппаратами:</p>
+<div class="tbl"><table>
+<thead><tr><th>Источник</th><th>Что измеряли</th><th>Увеличение</th></tr></thead>
+<tbody>
+<tr><td>Bergersen (цит. по Rino Neto и соавт., 2013)</td><td>Боковые ТРГ</td><td>4,6–7,2%</td></tr>
+<tr><td>Prentice, 2006 (сухие черепа)</td><td>Сканирующий аппарат OC100</td><td>12,28% по горизонтали, 13,51% по вертикали</td></tr>
+<tr><td>Prentice, 2006 (сухие черепа)</td><td>Сканирующий аппарат Orthophos CD</td><td>2,19% по горизонтали, 3,12% по вертикали</td></tr>
+<tr><td>McNamara, 1984</td><td>Выборки Bolton, Burlington, Ann Arbor, на которых построены нормы</td><td>стандартизованные 8%</td></tr>
+</tbody>
+</table></div>
+<p>В эксперименте на сухом черепе Rino Neto и соавт. (2013) получили на трёх разных аппаратах неодинаковое увеличение: расхождения линейных измерений доходили до 1,5 мм, и авторы пришли к выводу, что одинаковая укладка сама по себе не гарантирует одинакового увеличения.</p>
+
+<h2>Правая и левая сторона увеличены по-разному</h2>
+<p>Формула выше верна только для срединно-сагиттальной плоскости. Сторона, ближайшая к приёмнику, увеличивается меньше, дальняя — больше (Prentice, 2006). Legrell и соавт. (2000) измеряли это на боковых ТРГ с металлическими метками: увеличение составило 1,13–1,14 для правой стороны и 1,05–1,06 для левой. Отсюда двойные контуры нижнего края челюсти, ветви, орбит: одна калибровка по линейке не может одновременно дать верный размер обеих сторон. Для парных точек обычно берут середину между двумя контурами, чтобы приблизиться к срединной плоскости.</p>
+
+<h2>Две разные задачи: пиксели и увеличение</h2>
+<p>Слово «калибровка» объединяет два шага, которые полезно различать.</p>
+<ol>
+<li><strong>Пиксели → миллиметры на изображении.</strong> Это размер пикселя: на цифровом приёмнике его задаёт детектор, на отсканированной плёнке — разрешение сканера (при 300 dpi один пиксель равен 25,4 / 300 ≈ 0,085 мм).</li>
+<li><strong>Миллиметры на изображении → миллиметры у пациента.</strong> Это поправка на геометрическое увеличение. Без неё «миллиметры» на ТРГ — это миллиметры тени на приёмнике, а не анатомии.</li>
+</ol>
+<p>Стандарт DICOM разделяет эти шаги явно. Атрибут Pixel Spacing (0028,0030) описывает расстояние между центрами пикселей «в пациенте». Если снимок не калибровали на увеличение, Pixel Spacing должен совпадать с Imager Pixel Spacing (0018,1164), то есть с размером пикселя на приёмнике. Если значения различаются, изображение скорректировано на известное или предполагаемое увеличение либо откалибровано по объекту известного размера. Тип поправки указывается в атрибуте Pixel Spacing Calibration Type: GEOMETRY (поправка на геометрию) или FIDUCIAL (по объекту известного размера). Если ни этого атрибута, ни Imager Pixel Spacing в файле нет, то, по формулировке стандарта, определить, выполнялась ли калибровка, нельзя.</p>
+
+<h2>Калибровка по линейке</h2>
+<p>Самый наглядный способ — рентгеноконтрастная шкала, попадающая на снимок. Масштаб считается просто: известная длина отрезка шкалы в миллиметрах делится на его длину в пикселях. Например, в работе Guo и соавт. (2019) масштаб вычисляли как 45 мм, делённые на расстояние в пикселях между первой и десятой крупными метками шкалы. AlBarakati и соавт. (2012) калибровали отсканированные при 300 dpi снимки по известному расстоянию 100 мм между двумя точками линейки.</p>
+<p>Практические правила, которые следуют из этой арифметики:</p>
+<ul>
+<li><strong>Берите длинный отрезок шкалы.</strong> Ошибка в 2 пикселя при отрезке длиной 50 пикселей — это 4% масштаба, при отрезке в 500 пикселей — 0,4%.</li>
+<li><strong>Ставьте точки на середину делений</strong>, одинаково на обоих концах отрезка.</li>
+<li><strong>Помните, в какой плоскости лежит шкала.</strong> Шкала в срединно-сагиттальной плоскости (так делал ещё Brodie, по описанию Prentice, 2006) калибрует сразу и пиксели, и увеличение для срединных структур. Шкала, прикреплённая к приёмнику, даёт только размер пикселя, а поправка на увеличение остаётся.</li>
+<li><strong>На сканирующих аппаратах проверяйте обе оси.</strong> Обычно увеличение определяют по вертикальной линейке, а горизонтальное отдельно почти не измеряют; у сканирующих аппаратов увеличение по горизонтали и вертикали может различаться (Prentice, 2006), и тогда одна вертикальная шкала даст ошибку по горизонтали.</li>
+</ul>
+
+<h2>Нормы тоже «увеличены»</h2>
+<p>Большая часть классических линейных норм получена на плёночных ТРГ, и в них уже заложено увеличение аппарата той выборки. McNamara (1984) прямо пишет, что все его нормативные значения включают 8% увеличения, и подчёркивает: чтобы правильно пользоваться нормами, нужно знать увеличение снимка. Если ваш снимок откалиброван до истинного размера, а норма включает 8%, сравнение будет систематически смещено.</p>
+<p>Пример. На снимке с увеличением 10% (M = 1,10) расстояние между точками срединной плоскости измерено как 80 мм в плоскости приёмника. Истинный размер — 80 / 1,10 ≈ 72,7 мм. Для сравнения с нормой McNamara, рассчитанной на 8% увеличения, это значение нужно привести к тем же условиям: 72,7 × 1,08 ≈ 78,5 мм. Разница между «сырыми» 80 мм и сопоставимыми 78,5 мм — около полутора миллиметров только за счёт масштаба.</p>
+<p>Для угловых параметров эта проблема не возникает: равномерное увеличение не меняет углы. В исследовании Prentice (2006) на сухих черепах наибольшее расхождение углов между аппаратами было меньше 1°, тогда как линейные расхождения могли становиться клинически значимыми, особенно на длинных отрезках.</p>
+
+<h2>Чек-лист перед расчётом линейных параметров</h2>
+<ol>
+<li>Узнайте, что содержит файл: размер пикселя приёмника или уже откалиброванный размер «в пациенте» (для DICOM — Pixel Spacing, Imager Pixel Spacing, Pixel Spacing Calibration Type).</li>
+<li>Если на снимке есть шкала, выясните, где она находится: в срединной плоскости или у приёмника.</li>
+<li>Калибруйте по самому длинному видимому отрезку шкалы; на сканирующих аппаратах — по обеим осям.</li>
+<li>Для отсканированных плёнок не полагайтесь только на dpi сканера: dpi пересчитывает пиксели в миллиметры плёнки, но не убирает увеличение.</li>
+<li>Сравнивая с нормой, проверьте, при каком увеличении она получена (например, 8% у McNamara).</li>
+<li>При сравнении двух исследований одного пациента используйте один аппарат и одну схему калибровки, иначе разница масштабов будет выглядеть как рост или эффект лечения.</li>
+</ol>
+
+<h2>Как это устроено в CephFix</h2>
+<p>CephFix считает 78 параметров девяти методик по 44 точкам; угловые параметры от масштаба не зависят, а миллиметровые зависят от того, насколько верно задан масштаб снимка. Поэтому калибровку стоит проверять на каждом снимке, особенно перед сравнением двух исследований одного пациента, которое программа позволяет сделать в базе пациентов.</p>
+
+<h2>Источники</h2>
+<ol>
+<li>Rino Neto J, de Paiva JB, Queiroz GV, Attizzani MF, Miasiro Junior H. Evaluation of radiographic magnification in lateral cephalograms obtained with different X-ray devices: experimental study in human dry skull. Dental Press J Orthod. 2013;18(2):17.e1–7. <a href="https://scielo.br/j/dpjo/a/SbStqwkbsHL4xKKPCmGY8mQ/?lang=en">scielo.br</a></li>
+<li>Prentice RN. Accuracy of digital scanning cephalometric radiographic units. MSc thesis, University of Alberta, 2006. <a href="https://era.library.ualberta.ca/items/dea797af-28ae-47b3-9289-307946ff9ad0/download/07edd91f-1cb6-4ab4-804a-d3780c41638a">era.library.ualberta.ca</a></li>
+<li>Legrell PE и соавт. Validity of identification of gonion and antegonion in frontal cephalograms. Angle Orthod. 2000;70(2):157–164. <a href="https://angle-orthodontist.kglmeridian.com/view/journals/angl/70/2/article-p157.xml">angle-orthodontist.kglmeridian.com</a></li>
+<li>McNamara JA Jr. A method of cephalometric evaluation. Am J Orthod. 1984;86(6):449–469. <a href="https://media.dent.umich.edu/labs/mcnamara/files/A%20method%20of%20cephalometric%20evaluation.pdf">media.dent.umich.edu</a></li>
+<li>DICOM PS3.3 2024c, раздел 10.7 «Basic Pixel Spacing Calibration Macro». <a href="https://dicom.nema.org/medical/dicom/2024c/output/chtml/part03/sect_10.7.html">dicom.nema.org</a></li>
+<li>AlBarakati SF, Kula KS, Ghoneima AA. The reliability and reproducibility of cephalometric measurements: a comparison of conventional and digital methods. Dentomaxillofac Radiol. 2012;41(1):11–17. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3520271">pmc.ncbi.nlm.nih.gov</a></li>
+<li>Guo J, Wang S, Li H. Automatic calculation of resolution in lateral cephalogram based on scale mark detection. arXiv:1912.03537, 2019. <a href="https://arxiv.org/abs/1912.03537">arxiv.org</a></li>
+<li>Izzetti R, Pisano M, Cinquini C, Cinci L, Barone A, Nardi C. Lateral cephalometric radiography: principles, common positioning errors, and AI-driven quality control. Diagnostics. 2026;16:543. <a href="https://flore.unifi.it/retrieve/90f10c17-efe3-4438-baba-d67f63cecfe4/Lateral%20Cephalometric%20Radiography%20-%20Diagnostics.pdf">flore.unifi.it</a></li>
+</ol>
+  </article>
+  <aside class="promo">
+    <h2>Посчитайте ТРГ в CephFix</h2>
+    <p>CephFix считает 78 параметров по девяти методикам, подбирает нормы по возрасту и готовит PDF-заключение. Работает без интернета, первые 7 дней — бесплатно.</p>
+    <a class="btn btn-p" href="/">Подробнее о программе</a>
+  </aside>
+</main>
+<footer><div class="wrap foot">
+  <div>CephFix · 2026</div>
+  <nav><a href="/">Главная</a><a href="/articles/">Статьи</a><a href="mailto:info@cephfix.com">info@cephfix.com</a></nav>
+</div></footer>
+<script>document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("cephfix_lang",a.getAttribute("data-lang"))}catch(e){}})});</script>
+</body>
+</html>

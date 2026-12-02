@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cephalogram calibration: converting pixels to millimetres and accounting for magnification — CephFix</title>
+<meta name="description" content="Where lateral ceph magnification comes from, how to set scale from a ruler or DICOM, and why linear norms must be compared at the same magnification.">
+<link rel="canonical" href="https://cephfix.com/en/articles/ceph-calibration/">
+<link rel="alternate" hreflang="ru" href="https://cephfix.com/articles/ceph-calibration/">
+<link rel="alternate" hreflang="en" href="https://cephfix.com/en/articles/ceph-calibration/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CephFix">
+<meta property="og:title" content="Cephalogram calibration: converting pixels to millimetres and accounting for magnification">
+<meta property="og:description" content="Where lateral ceph magnification comes from, how to set scale from a ruler or DICOM, and why linear norms must be compared at the same magnification.">
+<meta property="og:url" content="https://cephfix.com/en/articles/ceph-calibration/">
+<meta property="og:image" content="https://cephfix.com/en/articles/ceph-calibration/card.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1d3a40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/articles/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cephalogram calibration: converting pixels to millimetres and accounting for magnification", "description": "Where lateral ceph magnification comes from, how to set scale from a ruler or DICOM, and why linear norms must be compared at the same magnification.", "inLanguage": "en", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "mainEntityOfPage": "https://cephfix.com/en/articles/ceph-calibration/", "image": "https://cephfix.com/en/articles/ceph-calibration/card.jpg", "author": {"@type": "Organization", "name": "CephFix", "url": "https://cephfix.com/"}, "publisher": {"@type": "Organization", "name": "CephFix", "url": "https://cephfix.com/", "logo": {"@type": "ImageObject", "url": "https://cephfix.com/favicon-192.png"}}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <a class="brand" href="/?lang=en"><img src="/favicon-96.png" alt="">CephFix</a>
+  <nav class="nav">
+    <a href="/en/articles/">Articles</a>
+    <div class="lang" role="group" aria-label="Язык / Language"><a href="/articles/ceph-calibration/" hreflang="ru" data-lang="ru">RU</a><a href="/en/articles/ceph-calibration/" aria-current="true" data-lang="en">EN</a></div>
+    <a class="btn btn-p" href="/?lang=en">About CephFix</a>
+  </nav>
+</div></header>
+<main class="wrap art">
+  <nav class="crumbs"><a href="/?lang=en">CephFix</a> / <a href="/en/articles/">Articles</a></nav>
+  <article>
+    <h1>Cephalogram calibration: converting pixels to millimetres and accounting for magnification</h1>
+    <p class="meta"><time datetime="2026-12-02">December 2, 2026</time> · 8 min read</p>
+<p>Angles on a lateral cephalogram do not depend on scale: if the whole image is enlarged uniformly, SNA stays the same. Millimetres are a different matter. Anterior cranial base length, McNamara's jaw lengths, the Wits appraisal, lower facial height and other linear measurements only make sense if the software knows how many millimetres one pixel represents, and if it is clear which plane that scale refers to. This article explains where magnification on a lateral cephalogram comes from, how to set the scale correctly, and why linear norms should not be compared blindly.</p>
+
+<h2>Why the image is larger than the skull</h2>
+<p>X-rays diverge from an almost point-like source, so the shadow of an object on the receptor is always larger than the object itself. For a structure in the midsagittal plane, the magnification factor is the ratio of two distances:</p>
+<p><strong>M = (source-to-receptor distance) / (source-to-midsagittal-plane distance)</strong></p>
+<p>For lateral cephalograms, a distance of 152.4 cm (5 feet) from the source to the sagittal plane is recommended; the midsagittal-to-film distance is often about 15 cm, although ideally the cassette is placed as close to the head as possible (Rino Neto et al., 2013). With these numbers, M = 167.4 / 152.4 ≈ 1.098, i.e. about 10% magnification. In the review by Izzetti et al. (2026), 1.524 m is described as the tube-to-detector distance and 15 cm as the patient-to-detector distance. Because sources word this differently, the actual magnification of a given unit is better measured than derived from "standard" numbers.</p>
+<p>Real values differ noticeably between machines:</p>
+<div class="tbl"><table>
+<thead><tr><th>Source</th><th>What was measured</th><th>Magnification</th></tr></thead>
+<tbody>
+<tr><td>Bergersen (cited by Rino Neto et al., 2013)</td><td>Lateral cephalograms</td><td>4.6–7.2%</td></tr>
+<tr><td>Prentice, 2006 (dry skulls)</td><td>OC100 scanning unit</td><td>12.28% horizontal, 13.51% vertical</td></tr>
+<tr><td>Prentice, 2006 (dry skulls)</td><td>Orthophos CD scanning unit</td><td>2.19% horizontal, 3.12% vertical</td></tr>
+<tr><td>McNamara, 1984</td><td>Bolton, Burlington and Ann Arbor samples behind the norms</td><td>standardized 8%</td></tr>
+</tbody>
+</table></div>
+<p>In a dry-skull experiment, Rino Neto et al. (2013) found that three different X-ray units did not produce uniform magnification: differences in linear measurements reached 1.5 mm, and the authors concluded that standardized positioning alone does not ensure uniform magnification.</p>
+
+<h2>Right and left sides are magnified differently</h2>
+<p>The formula above holds only for the midsagittal plane. The side closer to the receptor is magnified less than the opposite side (Prentice, 2006). Legrell et al. (2000) measured this on lateral cephalograms with metal markers: magnification was 1.13–1.14 on the right side and 1.05–1.06 on the left. This is where double contours of the mandibular border, ramus and orbits come from, and why a single ruler calibration cannot give the true size of both sides at once. For bilateral landmarks, the midpoint between the two contours is usually used to get closer to the midsagittal plane.</p>
+
+<h2>Two separate tasks: pixels and magnification</h2>
+<p>The word "calibration" covers two steps that are worth keeping apart.</p>
+<ol>
+<li><strong>Pixels to millimetres on the image.</strong> This is the pixel size: for a digital receptor it is set by the detector; for a scanned film it is set by the scanner resolution (at 300 dpi one pixel is 25.4 / 300 ≈ 0.085 mm).</li>
+<li><strong>Millimetres on the image to millimetres in the patient.</strong> This is the correction for geometric magnification. Without it, "millimetres" on a cephalogram are millimetres of the shadow on the receptor, not of the anatomy.</li>
+</ol>
+<p>The DICOM standard separates these steps explicitly. The Pixel Spacing attribute (0028,0030) describes the physical distance in the patient between pixel centres. If the image has not been calibrated for magnification, Pixel Spacing must equal Imager Pixel Spacing (0018,1164), the pixel size at the receptor. If the values differ, the image has been corrected for known or assumed geometric magnification or calibrated against an object of known size. The kind of correction is recorded in Pixel Spacing Calibration Type: GEOMETRY or FIDUCIAL. If neither this attribute nor Imager Pixel Spacing is present, the standard states that it cannot be determined whether correction or calibration has been performed.</p>
+
+<h2>Calibrating with a ruler</h2>
+<p>The most transparent method is a radiopaque scale that appears on the image. The scale is simple to compute: the known length of a ruler segment in millimetres divided by its length in pixels. For example, Guo et al. (2019) computed the scale as 45 mm divided by the pixel distance between the first and the tenth major scale marks. AlBarakati et al. (2012) calibrated films scanned at 300 dpi using a known 100 mm distance between two points on a ruler.</p>
+<p>Practical rules that follow from this arithmetic:</p>
+<ul>
+<li><strong>Use a long ruler segment.</strong> A 2-pixel error over a 50-pixel segment is 4% of the scale; over a 500-pixel segment it is 0.4%.</li>
+<li><strong>Place both points on the centre of the marks</strong>, the same way at each end of the segment.</li>
+<li><strong>Know which plane the ruler lies in.</strong> A scale in the midsagittal plane (as Brodie used, according to Prentice, 2006) calibrates both pixels and magnification for midline structures. A scale attached to the receptor gives only the pixel size, and magnification still needs correcting.</li>
+<li><strong>On scanning units, check both axes.</strong> Magnification is usually determined with a vertical ruler, and horizontal magnification is rarely measured separately; on scanning units horizontal and vertical magnification can differ (Prentice, 2006), so a single vertical ruler can leave a horizontal error.</li>
+</ul>
+
+<h2>Norms are "magnified" too</h2>
+<p>Most classic linear norms come from film cephalograms and already include the magnification of the units used for those samples. McNamara (1984) states that all his normative values include an 8% enlargement factor and stresses that cephalometric enlargement must be known if the normative data are to be used correctly. If your image is calibrated to true size but the norm includes 8%, the comparison will be systematically biased.</p>
+<p>An example. On an image with 10% magnification (M = 1.10), a distance between midline landmarks measures 80 mm at the receptor plane. The true size is 80 / 1.10 ≈ 72.7 mm. To compare it with a McNamara norm built on 8% enlargement, it must be brought to the same conditions: 72.7 × 1.08 ≈ 78.5 mm. The difference between the raw 80 mm and the comparable 78.5 mm is about one and a half millimetres, from scale alone.</p>
+<p>Angular measurements do not have this problem: uniform magnification does not change angles. In Prentice's dry-skull study (2006), the largest angular difference between units was less than 1°, whereas linear differences could become clinically significant, especially over longer distances.</p>
+
+<h2>Checklist before calculating linear measurements</h2>
+<ol>
+<li>Find out what the file contains: receptor pixel size or an already calibrated size in the patient (for DICOM: Pixel Spacing, Imager Pixel Spacing, Pixel Spacing Calibration Type).</li>
+<li>If the image shows a ruler, find out where it is: in the midsagittal plane or at the receptor.</li>
+<li>Calibrate on the longest visible ruler segment; on scanning units, on both axes.</li>
+<li>For scanned films, do not rely on scanner dpi alone: dpi converts pixels into millimetres of film but does not remove magnification.</li>
+<li>When comparing with a norm, check the magnification at which it was obtained (for example, 8% for McNamara).</li>
+<li>When comparing two studies of the same patient, use the same unit and the same calibration approach; otherwise a scale difference will look like growth or a treatment effect.</li>
+</ol>
+
+<h2>How this works in CephFix</h2>
+<p>CephFix calculates 78 measurements across nine analyses from 44 landmarks; angular measurements do not depend on scale, while millimetre measurements depend on how correctly the image scale is set. It is therefore worth checking calibration on every image, especially before comparing two studies of the same patient, which the program's patient database allows.</p>
+
+<h2>Sources</h2>
+<ol>
+<li>Rino Neto J, de Paiva JB, Queiroz GV, Attizzani MF, Miasiro Junior H. Evaluation of radiographic magnification in lateral cephalograms obtained with different X-ray devices: experimental study in human dry skull. Dental Press J Orthod. 2013;18(2):17.e1–7. <a href="https://scielo.br/j/dpjo/a/SbStqwkbsHL4xKKPCmGY8mQ/?lang=en">scielo.br</a></li>
+<li>Prentice RN. Accuracy of digital scanning cephalometric radiographic units. MSc thesis, University of Alberta, 2006. <a href="https://era.library.ualberta.ca/items/dea797af-28ae-47b3-9289-307946ff9ad0/download/07edd91f-1cb6-4ab4-804a-d3780c41638a">era.library.ualberta.ca</a></li>
+<li>Legrell PE et al. Validity of identification of gonion and antegonion in frontal cephalograms. Angle Orthod. 2000;70(2):157–164. <a href="https://angle-orthodontist.kglmeridian.com/view/journals/angl/70/2/article-p157.xml">angle-orthodontist.kglmeridian.com</a></li>
+<li>McNamara JA Jr. A method of cephalometric evaluation. Am J Orthod. 1984;86(6):449–469. <a href="https://media.dent.umich.edu/labs/mcnamara/files/A%20method%20of%20cephalometric%20evaluation.pdf">media.dent.umich.edu</a></li>
+<li>DICOM PS3.3 2024c, section 10.7, Basic Pixel Spacing Calibration Macro. <a href="https://dicom.nema.org/medical/dicom/2024c/output/chtml/part03/sect_10.7.html">dicom.nema.org</a></li>
+<li>AlBarakati SF, Kula KS, Ghoneima AA. The reliability and reproducibility of cephalometric measurements: a comparison of conventional and digital methods. Dentomaxillofac Radiol. 2012;41(1):11–17. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3520271">pmc.ncbi.nlm.nih.gov</a></li>
+<li>Guo J, Wang S, Li H. Automatic calculation of resolution in lateral cephalogram based on scale mark detection. arXiv:1912.03537, 2019. <a href="https://arxiv.org/abs/1912.03537">arxiv.org</a></li>
+<li>Izzetti R, Pisano M, Cinquini C, Cinci L, Barone A, Nardi C. Lateral cephalometric radiography: principles, common positioning errors, and AI-driven quality control. Diagnostics. 2026;16:543. <a href="https://flore.unifi.it/retrieve/90f10c17-efe3-4438-baba-d67f63cecfe4/Lateral%20Cephalometric%20Radiography%20-%20Diagnostics.pdf">flore.unifi.it</a></li>
+</ol>
+  </article>
+  <aside class="promo">
+    <h2>Run this analysis in CephFix</h2>
+    <p>CephFix calculates 78 parameters across nine analyses, picks age-adjusted norms and writes a PDF report. It works offline, and the first 7 days are free.</p>
+    <a class="btn btn-p" href="/?lang=en">Learn more about CephFix</a>
+  </aside>
+</main>
+<footer><div class="wrap foot">
+  <div>CephFix · 2026</div>
+  <nav><a href="/?lang=en">Home</a><a href="/en/articles/">Articles</a><a href="mailto:info@cephfix.com">info@cephfix.com</a></nav>
+</div></footer>
+<script>document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("cephfix_lang",a.getAttribute("data-lang"))}catch(e){}})});</script>
+</body>
+</html>
