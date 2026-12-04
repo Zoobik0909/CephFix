@@ -6,11 +6,11 @@
   </url>
   <url>
     <loc>https://cephfix.com/articles/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://cephfix.com/en/articles/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://cephfix.com/articles/steiner-analysis/</loc>
@@ -99,5 +99,13 @@
   <url>
     <loc>https://cephfix.com/en/articles/ceph-calibration/</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://cephfix.com/articles/facial-growth-types/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://cephfix.com/en/articles/facial-growth-types/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>
