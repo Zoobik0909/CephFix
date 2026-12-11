@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ручной расчёт ТРГ и расчёт в программе: время, совпадение результатов и источники ошибок — CephFix</title>
+<meta name="description" content="Сколько времени занимает ручная трассировка ТРГ и расчёт в программе, насколько совпадают измерения и откуда берутся ошибки — по данным исследований.">
+<link rel="canonical" href="https://cephfix.com/articles/manual-vs-software-tracing/">
+<link rel="alternate" hreflang="ru" href="https://cephfix.com/articles/manual-vs-software-tracing/">
+<link rel="alternate" hreflang="en" href="https://cephfix.com/en/articles/manual-vs-software-tracing/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CephFix">
+<meta property="og:title" content="Ручной расчёт ТРГ и расчёт в программе: время, совпадение результатов и источники ошибок">
+<meta property="og:description" content="Сколько времени занимает ручная трассировка ТРГ и расчёт в программе, насколько совпадают измерения и откуда берутся ошибки — по данным исследований.">
+<meta property="og:url" content="https://cephfix.com/articles/manual-vs-software-tracing/">
+<meta property="og:image" content="https://cephfix.com/articles/manual-vs-software-tracing/card.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1d3a40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/articles/article.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ручной расчёт ТРГ и расчёт в программе: время, совпадение результатов и источники ошибок", "description": "Сколько времени занимает ручная трассировка ТРГ и расчёт в программе, насколько совпадают измерения и откуда берутся ошибки — по данным исследований.", "inLanguage": "ru", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "mainEntityOfPage": "https://cephfix.com/articles/manual-vs-software-tracing/", "image": "https://cephfix.com/articles/manual-vs-software-tracing/card.jpg", "author": {"@type": "Organization", "name": "CephFix", "url": "https://cephfix.com/"}, "publisher": {"@type": "Organization", "name": "CephFix", "url": "https://cephfix.com/", "logo": {"@type": "ImageObject", "url": "https://cephfix.com/favicon-192.png"}}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <a class="brand" href="/"><img src="/favicon-96.png" alt="">CephFix</a>
+  <nav class="nav">
+    <a href="/articles/">Статьи</a>
+    <div class="lang" role="group" aria-label="Язык / Language"><a href="/articles/manual-vs-software-tracing/" aria-current="true" data-lang="ru">RU</a><a href="/en/articles/manual-vs-software-tracing/" hreflang="en" data-lang="en">EN</a></div>
+    <a class="btn btn-p" href="/">О программе</a>
+  </nav>
+</div></header>
+<main class="wrap art">
+  <nav class="crumbs"><a href="/">CephFix</a> / <a href="/articles/">Статьи</a></nav>
+  <article>
+    <h1>Ручной расчёт ТРГ и расчёт в программе: время, совпадение результатов и источники ошибок</h1>
+    <p class="meta"><time datetime="2026-12-11">11 декабря 2026</time> · 8 мин чтения</p>
+<p>Боковую ТРГ можно рассчитать тремя способами. При <strong>ручной трассировке</strong> врач переносит контуры и точки на кальку, проводит линии и измеряет углы и расстояния транспортиром и линейкой. При <strong>расчёте в программе</strong> точки ставят на экране, а линии, углы и расстояния программа строит и считает сама. При <strong>автоматической расстановке</strong> точки предлагает алгоритм, а врач их проверяет и при необходимости исправляет. Ниже — что известно из опубликованных исследований о том, сколько времени занимает каждый способ, насколько совпадают результаты и откуда берутся ошибки.</p>
+
+<h2>Откуда берутся ошибки при расчёте ТРГ</h2>
+<p>Ошибка цефалометрического измерения складывается из нескольких этапов: получение снимка (положение головы, увеличение), перенос изображения (калька, сканирование, разрешение файла), расстановка точек и, наконец, само измерение. Систематический обзор Durão и соавт. (2013) делает вывод, что главный источник ошибок в двухмерной цефалометрии — именно идентификация точек [1].</p>
+<ul>
+<li>В классической работе Baumrind и Frantz (1971; 5 наблюдателей, 20 снимков, 16 точек) наименее стабильными оказались гонион и апекс нижнего резца [1, 2].</li>
+<li>По данным, обобщённым в том же обзоре, точка A определяется с большим разбросом, чем точка B, а зубные точки в целом менее надёжны, чем скелетные [1].</li>
+<li>Положение головы влияет на линейные размеры: при повороте до 5° ошибка длины меньше 1%, при большем повороте она растёт [1].</li>
+</ul>
+<p>Программа убирает ошибки черчения и чтения транспортира, но не ошибку в положении точки: если гонион поставлен не там, угол будет посчитан точно, но от неверной точки. Поэтому сравнивать способы нужно по двум вопросам — по времени и по совпадению измерений.</p>
+
+<h2>Сколько времени занимает расчёт</h2>
+<p>Время сильно зависит от числа параметров и опыта, поэтому цифры разных работ напрямую не сравнимы. Наиболее подробные данные — у Meriç и Naoumova (2020): 40 снимков, 12 параметров (8 угловых и 4 линейных), ручная трассировка тремя врачами и несколько программ [3].</p>
+<div class="tbl"><table>
+<thead><tr><th>Способ</th><th>Время на один снимок, с (среднее ± SD)</th></tr></thead>
+<tbody>
+<tr><td>Ручная трассировка</td><td>551 ± 105</td></tr>
+<tr><td>Dolphin Imaging 13.01 (точки ставит врач)</td><td>129,4 ± 19,9</td></tr>
+<tr><td>CephNinja 3.51 (приложение, точки ставит врач)</td><td>100,1 ± 17,4</td></tr>
+<tr><td>CephX, автоматическая расстановка без исправлений</td><td>29,5 ± 5,4</td></tr>
+<tr><td>CephX, автоматическая расстановка с исправлением точек врачом</td><td>58,7 ± 11,8</td></tr>
+</tbody>
+</table></div>
+<p>Ручная трассировка заняла в среднем около 9 минут, расчёт в программах — около 2 минут, автоматический — меньше минуты [3]. Tsorovas и Karsten (2010) на 30 снимках и 23 параметрах в пяти программах тоже получили, что ручная трассировка занимает достоверно больше времени, чем компьютерный расчёт (P &lt; 0,001), а расширенные функции программ — больше, чем базовые [4].</p>
+<p>Опыт важен не меньше, чем способ. В исследовании Kanemeier и соавт. (2024) анализ в веб-приложении у студентов-стоматологов занимал в медиане 11,80 минуты, у ортодонтов — 5,15 минуты; второй анализ студенты выполняли заметно быстрее первого [5].</p>
+
+<h2>Совпадают ли результаты</h2>
+<p>Большинство исследований показывают, что расчёт в программе, где точки ставит врач, даёт результаты, близкие к ручной трассировке.</p>
+<div class="tbl"><table>
+<thead><tr><th>Исследование</th><th>Материал</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td>Paixão и соавт., 2010 [6]</td><td>50 снимков, 14 параметров, Dolphin Imaging 11.0</td><td>Ни по одному параметру нет статистически значимой разницы с ручной трассировкой (p &gt; 0,05)</td></tr>
+<tr><td>Tsorovas, Karsten, 2010 [4]</td><td>30 снимков, 23 параметра, 5 программ</td><td>Хорошее согласие с ручной трассировкой по 20 из 23 параметров; плохая воспроизводимость у AB на функциональной окклюзионной плоскости и у расстояния резца до A–Pog</td></tr>
+<tr><td>Meriç, Naoumova, 2020 [3]</td><td>40 снимков, 12 параметров</td><td>Нет различий по SNA, SNB, ANB, межрезцовому углу, OCC–SN и E-линии; различия касались в основном положения резцов (например, I–NA в мм между Dolphin и ручной трассировкой)</td></tr>
+<tr><td>Narkhede и соавт., 2024 [7]</td><td>Систематический обзор: 20 работ, метаанализ — 14</td><td>Сводная разница «цифровой минус ручной»: SNA 0,54°, SNB 0,26°, U1–NA −0,17°, L1–NB −0,09°; по ANB высокая неоднородность между работами (I² = 97%)</td></tr>
+</tbody>
+</table></div>
+<p>Общая картина: скелетные углы вроде SNA и SNB при обоих способах совпадают хорошо, а расхождения чаще касаются резцов и линейных параметров с короткими отрезками — тех, где ошибка положения точки в 1 мм заметна в результате.</p>
+
+<h2>Ручная трассировка — тоже не эталон</h2>
+<p>В исследованиях ручную трассировку обычно берут за точку отсчёта, но и она воспроизводима не полностью. У Meriç и Naoumova три врача трассировали одни и те же снимки, и коэффициенты согласия между ними (ICC) составили от 0,900 до 0,980 — высоко, но не 1,0 [3]. Поэтому за «истину» авторы приняли среднее трёх врачей, а не результат одного из них.</p>
+<p>Многое зависит и от подготовки. В обзоре Durão и соавт. приводится работа Kvam и Krogstad: у ординаторов-ортодонтов разброс был меньше, чем у студентов, по 16 из 24 угловых измерений [1]. У Kanemeier и соавт. студенты, ставившие точки в веб-приложении, в среднем отклонялись от эталонных положений на 2,05 мм (SD 2,63), и только 68,6% точек попали в пределы 2 мм; при этом не имело значения, работали они на планшете пальцем или на компьютере мышью [5]. То есть точность определяется прежде всего тем, кто ставит точки и насколько он знает их определения, а не устройством.</p>
+<p>Отсюда следует простой вывод для клиники: если в отделении снимки рассчитывают несколько врачей, полезно договориться об определениях спорных точек и периодически сверять расчёты одного и того же снимка между собой — при любом способе расчёта.</p>
+
+<h2>Качество цифрового изображения</h2>
+<p>Цифровой расчёт хорош настолько, насколько хорош снимок на экране. Chen и соавт. (2000) сравнили расстановку 19 точек на плёнке и на отсканированном изображении с низким разрешением (150 dpi, пиксель около 0,17 мм). Межнаблюдательная ошибка на плёнке составила 0,39–2,51 мм, на цифровом изображении — 0,79–3,60 мм и была больше для 16 из 19 точек, хотя статистически значимой разница оказалась только для Po, Ar, ANS и UM [8]. Авторы сочли надёжность в целом сопоставимой, но рекомендовали осторожно интерпретировать небольшие изменения при оценке роста и лечения. Отсюда практический вывод: для расчёта нужен файл с достаточным разрешением, а не фотография плёнки или сжатый скриншот, и снимок должен быть правильно откалиброван (подробнее — в статье <a href="/articles/ceph-calibration/">«Калибровка ТРГ»</a>).</p>
+
+<h2>Автоматическая расстановка точек</h2>
+<p>Автоматика даёт самый быстрый результат, но требует проверки. В работе Meriç и Naoumova CephX без исправлений отличался от других способов по GoGn–SN и по углам наклона резцов; коэффициент согласия (ICC) для I–NA° составил 0,750, для I–NB° — 0,733. После того как врач исправил точки, результаты стали сопоставимы с Dolphin и CephNinja, а время осталось меньше, чем у них [3]. Авторы делают вывод, что программа перспективна для клиники только с ручной коррекцией.</p>
+
+<h2>Практические выводы</h2>
+<ul>
+<li><strong>Время.</strong> По опубликованным данным, расчёт в программе в несколько раз быстрее ручной трассировки; основная экономия — на черчении и измерениях.</li>
+<li><strong>Точность.</strong> Решающий фактор при любом способе — правильная расстановка точек. Особого внимания требуют гонион, апексы резцов, точка A, порион и орбиталь (см. статью <a href="/articles/cephalometric-landmarks/">«Цефалометрические точки»</a>).</li>
+<li><strong>Проверка себя.</strong> Повторный расчёт части снимков через 1–2 недели и оценка ошибки метода (например, по формуле Dahlberg) показывают, насколько воспроизводимы ваши измерения.</li>
+<li><strong>Один способ для одного пациента.</strong> Сравнивая исследования до и после лечения, используйте один и тот же способ расчёта и одну схему калибровки, иначе разница методов будет выглядеть как изменение.</li>
+<li><strong>Автоматику — проверять.</strong> Точки, предложенные алгоритмом, стоит просматривать и исправлять перед использованием результата.</li>
+</ul>
+
+<h2>Как это устроено в CephFix</h2>
+<p>В CephFix на снимке отмечаются 44 точки, после чего программа сама строит линии и рассчитывает 78 параметров девяти методик и сравнивает их с нормами. Это убирает этапы черчения и измерения транспортиром, но точность результата, как и при ручном расчёте, зависит от правильной расстановки точек и калибровки снимка. В базе пациентов можно сравнить два исследования одного пациента, выполненные одним способом.</p>
+
+<h2>Источники</h2>
+<ol>
+<li>Durão A. R., Pittayapat P., Rockenbach M. I. B., Olszewski R., Ng S., Ferreira A. P., Jacobs R. Validity of 2D lateral cephalometry in orthodontics: a systematic review. Progress in Orthodontics, 2013; 14: 31. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3882109">PMC3882109</a></li>
+<li>Baumrind S., Frantz R. C. The reliability of head film measurements. 1. Landmark identification. American Journal of Orthodontics, 1971; 60(2): 111–127. Цит. по [1].</li>
+<li>Meriç P., Naoumova J. Web-based fully automated cephalometric analysis: comparisons between app-aided, computerized, and manual tracings. Turkish Journal of Orthodontics, 2020; 33(3): 142–149. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7491969">PMC7491969</a></li>
+<li>Tsorovas G., Linder-Aronson Karsten A. A comparison of hand-tracing and cephalometric analysis computer programs with and without advanced features — accuracy and time demands. European Journal of Orthodontics, 2010; 32(6): 721–728. <a href="https://doi.org/10.1093/ejo/cjq009">doi:10.1093/ejo/cjq009</a></li>
+<li>Kanemeier M., Middelberg C., Stamm T., Albert F., Hohoff A., Schmid J. Q. Accuracy and tracing time of cephalometric analyses on a tablet or desktop computer: a prospective study. Head &amp; Face Medicine, 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10860254/">PMC10860254</a></li>
+<li>Paixão M. B., Sobral M. C., Vogel C. J., Araujo T. M. Comparative study between manual and digital cephalometric tracing using Dolphin Imaging software with lateral radiographs. Dental Press Journal of Orthodontics, 2010; 15(6): 123–130. <a href="https://scielo.br/j/dpjo/a/snY9x356QG3BC4gpXd5DfKP/?lang=en">SciELO</a></li>
+<li>Narkhede S., Rao P., Sawant V., Sachdev S. S., Arora S., Pawar A. M., Reda R., Testarelli L. Digital versus manual tracing in cephalometric analysis: a systematic review and meta-analysis. Journal of Personalized Medicine, 2024; 14(6): 566. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11204843/">PMC11204843</a></li>
+<li>Chen Y.-J., Chen S.-K., Chang H.-F., Chen K.-C. Comparison of landmark identification in traditional versus computer-aided digital cephalometry. The Angle Orthodontist, 2000; 70(5): 387–392. <a href="https://angle-orthodontist.kglmeridian.com/view/journals/angl/70/5/article-p387.xml">angle-orthodontist.kglmeridian.com</a></li>
+</ol>
+  </article>
+  <aside class="promo">
+    <h2>Посчитайте ТРГ в CephFix</h2>
+    <p>CephFix считает 78 параметров по девяти методикам, подбирает нормы по возрасту и готовит PDF-заключение. Работает без интернета, первые 7 дней — бесплатно.</p>
+    <a class="btn btn-p" href="/">Подробнее о программе</a>
+  </aside>
+</main>
+<footer><div class="wrap foot">
+  <div>CephFix · 2026</div>
+  <nav><a href="/">Главная</a><a href="/articles/">Статьи</a><a href="mailto:info@cephfix.com">info@cephfix.com</a></nav>
+</div></footer>
+<script>document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("cephfix_lang",a.getAttribute("data-lang"))}catch(e){}})});</script>
+</body>
+</html>
